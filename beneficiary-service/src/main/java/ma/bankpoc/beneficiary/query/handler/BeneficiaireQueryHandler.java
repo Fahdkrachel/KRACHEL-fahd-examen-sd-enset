@@ -3,6 +3,7 @@ package ma.bankpoc.beneficiary.query.handler;
 import ma.bankpoc.beneficiary.query.model.BeneficiaireEntity;
 import ma.bankpoc.beneficiary.query.queries.BeneficiaireParId;
 import ma.bankpoc.beneficiary.query.queries.BeneficiaireParRib;
+import ma.bankpoc.beneficiary.query.queries.BeneficiaireExiste;
 import ma.bankpoc.beneficiary.query.queries.BeneficiairesParTypePersonne;
 import ma.bankpoc.beneficiary.query.queries.BeneficiairesResponse;
 import ma.bankpoc.beneficiary.query.queries.TousLesBeneficiaires;
@@ -28,6 +29,11 @@ public class BeneficiaireQueryHandler {
     @QueryHandler
     public BeneficiaireEntity handle(BeneficiaireParId query) {
         return repository.findById(query.getId()).orElse(null);
+    }
+
+    @QueryHandler
+    public Boolean handle(BeneficiaireExiste query) {
+        return repository.existsById(query.getId());
     }
 
     @QueryHandler
