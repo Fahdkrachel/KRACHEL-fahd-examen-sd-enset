@@ -29,8 +29,8 @@ public class BeneficiaireExceptionHandler {
             }
             cause = cause.getCause();
         }
-        return ResponseEntity.internalServerError()
-                .body(new ApiErreur("La commande n'a pas pu être traitée."));
+        return ResponseEntity.badRequest()
+                .body(new ApiErreur("Commande refusée : vérifiez le nom, le prénom, le type de personne et le RIB."));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
